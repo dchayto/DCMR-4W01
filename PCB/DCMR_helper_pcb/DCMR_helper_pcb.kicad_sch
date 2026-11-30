@@ -4,6 +4,11 @@
 	(generator_version "9.0")
 	(uuid "13f06d1c-2c1f-412c-afc1-958315a5eedd")
 	(paper "A4")
+	(title_block
+		(title "DCMR HELPER PCB")
+		(rev "00")
+		(company "DCR INC.")
+	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
@@ -3509,16 +3514,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/ES1D_ON.pdf"
+			(property "Description" "Diode Standard 200 V 1A Surface Mount DO-214AD (SMAF)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3528,7 +3524,7 @@
 					(hide yes)
 				)
 			)
-			(property "DESCRIPTION" "Diode Standard 200 V 1A Surface Mount DO-214AD (SMAF)"
+			(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/ES1D_ON.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -8876,7 +8872,7 @@
 		)
 		(uuid "0d5581a9-1d32-44e5-bd7b-cd791999f3f6")
 	)
-	(label "BR_PWM1"
+	(label "FL_PWM1"
 		(at 35.56 153.67 180)
 		(effects
 			(font
@@ -9036,7 +9032,7 @@
 		)
 		(uuid "5127455d-370f-4260-be8f-e17f2ca80ca1")
 	)
-	(label "BL_PWM1"
+	(label "FR_PWM1"
 		(at 35.56 148.59 180)
 		(effects
 			(font
@@ -9136,7 +9132,7 @@
 		)
 		(uuid "6e292628-3149-4747-aafb-1b2370f0dc9c")
 	)
-	(label "FR_PWM2"
+	(label "BR_PWM2"
 		(at 35.56 140.97 180)
 		(effects
 			(font
@@ -9326,7 +9322,7 @@
 		)
 		(uuid "9e8594cc-8867-4a27-8feb-2519c56251b2")
 	)
-	(label "BR_PWM2"
+	(label "FL_PWM2"
 		(at 35.56 151.13 180)
 		(effects
 			(font
@@ -9386,7 +9382,7 @@
 		)
 		(uuid "aa432c39-2f71-458f-8555-a45bbbb5d275")
 	)
-	(label "FR_PWM1"
+	(label "BR_PWM1"
 		(at 35.56 143.51 180)
 		(effects
 			(font
@@ -9466,7 +9462,7 @@
 		)
 		(uuid "c443fc17-d5ae-4501-8f98-a03f3bc9bc9e")
 	)
-	(label "BL_PWM2"
+	(label "FR_PWM2"
 		(at 35.56 146.05 180)
 		(effects
 			(font
@@ -9476,7 +9472,7 @@
 		)
 		(uuid "c445c1fb-11af-4b58-90c3-70abc6966a58")
 	)
-	(label "FL_PWM2"
+	(label "BL_PWM2"
 		(at 35.56 133.35 180)
 		(effects
 			(font
@@ -9496,7 +9492,7 @@
 		)
 		(uuid "cb44d880-88fd-4169-a9ad-30f154586a9c")
 	)
-	(label "FL_PWM1"
+	(label "BL_PWM1"
 		(at 35.56 135.89 180)
 		(effects
 			(font
@@ -15714,7 +15710,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P5.08mm_Vertical"
 			(at 132.588 24.13 90)
 			(effects
 				(font
@@ -16377,7 +16373,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x18_P2.54mm_Horizontal"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x18_P2.54mm_Vertical"
 			(at 83.82 162.56 0)
 			(effects
 				(font
