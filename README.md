@@ -1,13 +1,31 @@
 # DCMR-4W01 - a custom mobile robot project
-DCMR-4W01 (Diana Chaytor Mobile Robot - 4-Wheeled 01) is a personal project I've been working on, the primary aims of which were to familiarize myself with the ROS2 stack, to get some C++ coding experience, and to explore some basic controls (and in the future, autonomy) concepts.
+DCMR-4W01 is a personal project I've been working on, the primary aims of which were to familiarize myself with the ROS2 stack, to get some C++ coding experience, and to explore some basic controls (and in the future, autonomy) concepts.
 
-To briefly summarize the status of the project: the robot is functional to a basic degree - it drives reasonably well (aside from lateral movements, which it struggles with due to poor wheel traction), and is teleoperable using keyboard controls from an offboard computer. There are a number of future developments I would like to explore: namely, adding a camera feed to aid teleoperation, looking towards LIO SLAM, and afterwards some basic autonomy, but these will require (or at least benefit greatly from) a series of hardware improvements - mainly targeting improvements towards the electrical performance of the system and replacing some cheap COTS parts. At the moment, I am looking into electrical design improvements - namely, replacing hand-built circuits and discrete modules with a custom-designed accessory PCB. Some operational demonstrations are provided as follows:
+To briefly summarize the status of the project: the robot is functional to a basic degree - it drives reasonably well (aside from lateral movements, which it struggles with due to poor wheel traction), and is teleoperable using keyboard controls from an offboard computer. There are a number of future developments I would like to explore: namely, adding a camera feed to aid teleoperation, looking towards LIO SLAM, and afterwards some basic autonomy, but these will require (or at least benefit greatly from) a series of hardware improvements - mainly targeting improvements towards the electrical performance of the system and replacing some cheap COTS parts.
 
-[UNTETHERED ON MAT](library/vid_untethered_mat.mp4)&emsp;[UNTETHERED NO MAT](library/vid_untethered.mp4)&emsp;
-[CATWALK](library/vid_catwalk_mat.mp4)&emsp;[SEE YOU SPACE COWBOY](library/vid_my-planet-needs-me.mp4)
+Some operational demonstrations are provided as follows:
+
+[UNTETHERED ON MAT](library/proto/vid_untethered_mat.mp4)&emsp;[UNTETHERED NO MAT](library/proto/vid_untethered.mp4)&emsp;
+[CATWALK](library/proto/vid_catwalk_mat.mp4)&emsp;[SEE YOU SPACE COWBOY](library/proto/vid_my-planet-needs-me.mp4)
 
 **NOTE:** unfortunately, the video demos for this project are too large to be embedded within this README (>10Mb). For the present moment, I have just included hyperlinks to download the files (hosted in this repo).
 <br>
+
+
+UPDATE DECEMBER 2026: At the moment, I am reviewing and finalizing the helper PCB design for this project, which replaces the breadboard circuit, relay module, and motor drivers, as well as connection routing including enabling proper onboard harnessing. Once I am satisfied that the board design has a high probability of success, I am going to order bare boards from JLCPCB and components + other hardware from DigiKey so I can implement the base platform improvements discussed below - while waiting for parts, I'll look to update the mechanical and software design to accommodate the new changes.
+<p float="right">
+  <img src="library/PCB/brd_schematic.svg" />
+</p>
+<p float="right">
+  <img src="library/PCB/brd.png" />
+</p>
+<p float="right">
+  <img src="library/PCB/brd_render_top.png" width="49%"/>
+  <img src="library/PCB/brd_render_bot.png" width="49%"/>
+</p>
+<br>
+
+
 
 ## Table of contents
 [Prototype build](#prototype-build)<br>
@@ -31,8 +49,8 @@ Completing the electrical design is a small breadboard circuit, which consists o
 
 The robot also has 4 ultrasonic sensors integrated into its chassis for future collision detection/last-measure obstacle avoidance, though they haven't been integrated yet due to an already-present internal clutter issue. All new components were purchased off DigiKey or Amazon.
 <p float="right">
-  <img src="library/chassis_iso3.jpg" width="49%" />
-  <img src="library/chassis_wiring.jpg" width="49%" />
+  <img src="library/proto/chassis_iso3.jpg" width="49%" />
+  <img src="library/proto/chassis_wiring.jpg" width="49%" />
 </p>
 <br>
 
@@ -41,12 +59,12 @@ The system is able to run untethered (controlled via teleoperation over wifi). A
 
 Wheel PIDs were written into the motor control module firmware, and seem to be performing well (at least when battery power remains high: as the power drains, the wheel PIDs seem to have trouble tracking inputs, requiring higher command inputs to achieve a given speed).
 
-[WHEEL CONTROLLER TRACKING](library/wheel_controller_echos.mp4)&emsp;[RUNNING WHEELS](library/wheel_controller_wheels.mp4)
+[WHEEL CONTROLLER TRACKING](library/proto/wheel_controller_echos.mp4)&emsp;[RUNNING WHEELS](library/proto/wheel_controller_wheels.mp4)
 
 
 IMU and encoder measurements were integrated into the sensing stack, and are currently being used for closed-loop control on both the wheel speed controllers (encoder only), and the body velocity controller (encoder + IMU). Other than issues resulting from excessive wheel slip (the COTS mecanum wheels I sourced have very poor traction on most surfaces, leading to poor lateral motion), the robot is performing reasonably well, noting trade-offs in controller tuning that I opted for to try to mitigate the wheel slip issue.
 
-[FORWARD TRACKING](library/vid_forward.mp4)&emsp;[YAW TRACKING](library/vid_angular_tracking.mp4)
+[FORWARD TRACKING](library/proto/vid_forward.mp4)&emsp;[YAW TRACKING](library/proto/vid_angular_tracking.mp4)
 
 The body velocity controllers could certainly use some further tweaking, as the pose estimate is still oscillating about most mid-to-high gain setpoints (which is where the robot will be operating for the most part). It is difficult to tune this properly, as increased integral and derivative gains are required if there is any hope at keeping lateral motion stable with respect to other directions, but increasing these gains also raises the propensity for oscillations and integral windup. Tuning was also made difficult by battery life concerns requiring frequent swapping and charging of the motor/auxiliary power bank.
 **NOTE:** right now, I have been tuning by monitoring echoed topics: to achieve a better parameter set, it would be beneficial to record the full dataset for an input response and plot and analyze the data to quantify parameters such as overshoot, rise time, and magnitude/decay rate of observed oscillations.
@@ -58,7 +76,7 @@ The body velocity controllers could certainly use some further tweaking, as the 
 
 The chassis is built, aside from the top shell - the design of which has been roughed out, but is awaiting final detailing before printing (it would have been be more of an inconvenience for platform development anyways). It will be used to mount the camera module and LiDAR scanner (see the subsection titled ["Future plans"](#future-plans) for details) and will thus need to be designed and printed before those developments can begin.
 <p float="right">
-  <img src="library/CAD_iso.png">
+  <img src="library/proto/CAD_iso.png">
   </p>
 <br>
 
@@ -72,8 +90,8 @@ After the core platform is working, the natural next area of focus for the proje
 
 However, it is likely that whatever SLAM system is designed will not be able to run onboard the Pi3B+ as originally intended - the CPU cores are already running upwards of 70% capacity under load with the current running processes (upwards of 90% when echoing high-frequency topics), so adding the data processing, memory caching, and computations required for effective SLAM would almost certainly exceed the processing capabilities of the SBC. In order to implement SLAM with the current hardware stack, the best route may be to try to pipe LiDAR data (as well as pose estimates from other sensors) to an offboard PC, which runs the SLAM stack and returns a map with a global pose estimate to the Pi, which then dead reckons until receiving the next update. Offboarding would also allow other autonomy features (e.g., planning) to be handled by a different compute unit, allowing the onboard computer to remain free for low-level pathing (e.g., implementing sequences of velocity commands, short-range position control, obstacle avoidance, etc.) and control.
 <p float="right">
-  <img src="library/cpu_no_echo.png" width="49%" />
-  <img src="library/cpu_with_echo.png" width="49%" />
+  <img src="library/proto/cpu_no_echo.png" width="49%" />
+  <img src="library/proto/cpu_with_echo.png" width="49%" />
 </p>
 
 Depending on the feasibility of offboarding SLAM (e.g., considering how realistic the data pipelining is, and what sort of update latency would be realized), it may make more sense to just opt to purchase a better compute module - a Raspberry Pi 4B+ should be a drop-in upgrade for the features I actually care about (mounting and footprint compatibility), and would provide a far more performant processor, with purchase options that provide more built-in memory (based on [table 9 of this review](https://www.mdpi.com/2218-6581/15/8/142), the Pi 4B should be able to support LIO SLAM at 10-30Hz). The upgraded computer would also certainly be able to run Ubuntu server 24.04, which would allow me to match ros2 versions with my dev PC, and also supports 5GHz WiFi, allowing for lower network latency when close to a network router.
@@ -103,16 +121,16 @@ Power concerns are also a high-value target area for improvement. Monitoring of 
 
 Upgrades for the batteries themselves should also be investigated: at the moment, the system is being powered using 2300mAh rechargable AA batteries in series - this leads to a relatively short life between battery swaps or charges (anywhere between 15 minutes and a few hours, depending on driving performance requirements and usage). Higher-capacity rechargable batteries would make the system a lot more usable, especially where autonomous operation (where a human may not be around at a given time to swap the batteries) may be concerned. Another (probably simpler) option would be to add one or more redundant battery banks, but this would require either more room in the chassis, or more space on the undercarriage - though both of these could be accomplished fairly easily if certain COTS components are swapped out.
 <p float="right">
-  <img src="library/battholder_closed.jpg" width="49%" />
-  <img src="library/battholder_open.jpg" width="49%" />
+  <img src="library/proto/battholder_closed.jpg" width="49%" />
+  <img src="library/proto/battholder_open.jpg" width="49%" />
 </p>
 
 #### COTS component swap-out
 **Wheels:** I used very cheap mecanum wheels sourced off Amazon for this project, whose rollers are made of a hard, slippery plastic (likely ABS or HDPE), and have very poor traction. This leads to excessive slipping in the roller-axis directions, which makes holonomic movement (which was supposed to be the advantage of using the mecanum wheels) inconsistent and inefficient, in addition to having negative implications on the validity of the encoder odometry. The wheels have especially poor traction on the vinyl flooring in my apartment (they drive a little better on a rubber mat or on thin rugs), and they tend to get caught up in the carpeted flooring elsewhere in the apartment.
-[NO MAT LATERAL TRACKING](library/vid_untethered_lateral)
+[NO MAT LATERAL TRACKING](library/proto/vid_untethered_lateral)
 
 I've tried my best to smooth out the controls - I've increased the integral and derivative gains in the driving direction and weighted the linear movement readings from the IMU higher than I might otherwise have in order to try to stabilize about the x=x0 operating point, so that it can at least drive (albeit slowly) in this direction - but I fear I am approaching the limit of what can practicably be done with this hardware regarding compensating for wheel slippage in terms of state estimation with the current compute and sensor stack.
-[LATERAL TRACKING](library/vid_lateral_mat)&emsp;[LOW GAIN LATERAL TRACKING](library/vid_lateral_mat_low-gain)
+[LATERAL TRACKING](library/proto/vid_lateral_mat)&emsp;[LOW GAIN LATERAL TRACKING](library/proto/vid_lateral_mat_low-gain)
 
 These wheels should be swapped out, either with more performant mecanum wheels (i.e., ones with better roller traction), or with regular wheels with better traction (this would require disabling lateral movement commands). Note that part of the traction issues may also be a result of the uneven flooring in my apartment in junction with the lack of a suspension system for the robot - it is probable that at least one wheel is seeing reduced contact with the ground due to printing and assembly tolerances, as well as differences in flooring profile.
 
