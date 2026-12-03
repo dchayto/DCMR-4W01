@@ -14,10 +14,10 @@ Some operational demonstrations are provided as follows:
 
 UPDATE DECEMBER 2026: At the moment, I am reviewing and finalizing the helper PCB design for this project, which replaces the breadboard circuit, relay module, and motor drivers, as well as connection routing including enabling proper onboard harnessing. Once I am satisfied that the board design has a high probability of success, I am going to order bare boards from JLCPCB and components + other hardware from DigiKey so I can implement the base platform improvements discussed below - while waiting for parts, I'll look to update the mechanical and software design to accommodate the new changes.
 <p float="right">
-  <img src="library/PCB/brd_schematic.svg" />
+  <img src="library/PCB/brd_schematic.svg" width="100%"/>
 </p>
 <p float="right">
-  <img src="library/PCB/brd.png" />
+  <img src="library/PCB/brd.png" width="100%"/>
 </p>
 <p float="right">
   <img src="library/PCB/brd_render_top.png" width="49%"/>
