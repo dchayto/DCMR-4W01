@@ -58,7 +58,12 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "unconnected_items|209500000|90400000|F.Cu|4|080cdfb2-913f-4d1e-aba5-21ec10f3acdf|a39d0f31-eebc-41ac-8979-bdb05c6802f6",
+          "5V_DUE is connected on due board via 5V bus. recieving power from multiple pins, but does not need second connection on this board."
+        ]
+      ],
       "meta": {
         "version": 2
       },
