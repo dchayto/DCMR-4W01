@@ -10,43 +10,52 @@
 #ifndef DUE_PIN_DEFINES
 #define DUE_PIN DEFINES
 
-// motor PWM signals
-constexpr int FR_PWM = 6; 	// GPIO 6 (PWM)	- orange on driver 1
-constexpr int FL_PWM = 7;	// GPIO 7 (PWM)	- yellow on driver 1
-constexpr int BR_PWM = 8;	// GPIO 8 (PWM)	- yellow on driver 2
-constexpr int BL_PWM = 9;	// GPIO 9 (PWM) - orange on driver 2
+/////////////////////////////// PWM DEFINES //////////////////////////////////
+// motor driver PWM/bridge controls (fwd/reverse). wired flipped left-right, 
+// since driving direction relative to wheel direction is inverted - taking 
+// IN1=FWD for right, IN2=FWD for left, but may need to swap
+constexpr int FR_FWD = 4;	// FR_PWM1	
+constexpr int FR_REV = 5;	// FR_PWM2
 
-// half-bridge controls (fwd/reverse)
-// NOTE: wired flipped left-right, since driving direction relative to wheel
-// direction is inverted
-constexpr int FR_FWD = 23;	// 1A, in1 (PURPLE)	
-constexpr int FR_REV = 25;	// 1A, in2 (GREY)	
+constexpr int FL_FWD = 3;	// FL_PWM2
+constexpr int FL_REV = 2;	// FL_PWM1
 
-constexpr int FL_FWD = 24;	// 1B, in4 (BLACK)	
-constexpr int FL_REV = 22;	// 1B, in3 (WHITE)	
+constexpr int BR_FWD = 6;	// BR_PWM1
+constexpr int BR_REV = 7;	// BR_PWM2
 
-constexpr int BR_FWD = 46;	// 2B, in3 (WHITE)
-constexpr int BR_REV = 44;	// 2B, in4 (BLACK)	
+constexpr int BL_FWD = 9;	// BL_PWM2
+constexpr int BL_REV = 8;	// BL_PWM1
 
-constexpr int BL_FWD = 45;	// 2A, in2 (GREY) 
-constexpr int BL_REV = 47;	// 2A, in1 (PURPLE)	
+constexpr int LED_PWM = 10;	// LED_DRIVE_PWM
+//////////////////////////// END OF PWM DEFINES ///////////////////////////////
 
-
+////////////////////////////// SENSOR SIGNALS /////////////////////////////////
 // encoder signals (receive)
-constexpr int FR_ENCA = 52;	// GREEN
-constexpr int FR_ENCB = 53;	// BLUE
+constexpr int FR_ENCA = 51;	// FR_ENCA_SH
+constexpr int FR_ENCB = 53;	// FR_ENCB_SH
 
-constexpr int FL_ENCA = 32;	// GREEN
-constexpr int FL_ENCB = 33;	// BLUE
+constexpr int FL_ENCA = 23;	// FL_ENCA_SH
+constexpr int FL_ENCB = 25;	// FL_ENCB_SH
 
-constexpr int BR_ENCA = 50;	// GREEN
-constexpr int BR_ENCB = 51;	// BLUE
+constexpr int BR_ENCA = 40;	// BR_ENCA_SH
+constexpr int BR_ENCB = 38;	// BR_ENCB_SH
 
-constexpr int BL_ENCA = 34;	// GREEN
-constexpr int BL_ENCB = 35;	// BLUE
+constexpr int BL_ENCA = 36;	// BL_ENCA_SH
+constexpr int BL_ENCB = 34;	// BL_ENCB_SH
 
 // ultrasonic sensor signals
-// SET LATER
+constexpr int US_F_TRIG = 37;
+constexpr int US_F_ECHO = 39;
+
+constexpr int US_L_TRIG = 22;
+constexpr int US_L_ECHO = 24;
+
+constexpr int US_R_TRIG = 50;
+constexpr int US_R_ECHO = 52;
+
+constexpr int US_B_TRIG = 44;
+constexpr int US_B_ECHO = 42;
+//////////////////////////// END OF SENSOR SIGNALS ///////////////////////////
 
 #endif
 

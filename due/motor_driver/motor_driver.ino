@@ -15,6 +15,7 @@
 #include "include/pin_defines.hpp"
 #include "include/cmd_flag.hpp"
 #include "include/encoder.hpp"
+#include "include/ultrasonic.hpp"
 
 #include "serialMSG.hpp"
 #include "PID.hpp"
@@ -44,21 +45,19 @@ inline void drive()	{
 		if (MOTOR_PWM[i] < MOTOR_DEADZONE) MOTOR_PWM[i] = 0;
 	}
 
-	digitalWrite(FR_FWD, DDIR[0]);
-	digitalWrite(FR_REV, 1 - DDIR[0]);
-	analogWrite(FR_PWM, MOTOR_PWM[0]);
+	// NOTE: not applying brakes for 0 inputs; consider adding later if 
+	// motors are backdriving accidentally (inertia, other wheel loading, etc.)
+	analogWrite(FR_FWD, MOTOR_PWM[0] * DDIR[0]);
+	analogWrite(FR_REV, MOTOR_PWM[0] * (1 - DDIR[0]));
 
-	digitalWrite(FL_FWD, DDIR[1]);
-	digitalWrite(FL_REV, 1 - DDIR[1]);
-	analogWrite(FL_PWM, MOTOR_PWM[1]);
+	analogWrite(FL_FWD, MOTOR_PWM[[1]] * DDIR[[1]]);
+	analogWrite(FL_REV, MOTOR_PWM[[1]] * (1 - DDIR[[1]]));
 	
-	digitalWrite(BR_FWD, DDIR[2]);
-	digitalWrite(BR_REV, 1 - DDIR[2]);
-	analogWrite(BR_PWM, MOTOR_PWM[2]);
+	analogWrite(BR_FWD, MOTOR_PWM[[2]] * DDIR[[2]]);
+	analogWrite(BR_REV, MOTOR_PWM[[2]] * (1 - DDIR[[2]]));
 
-	digitalWrite(BL_FWD, DDIR[3]);
-	digitalWrite(BL_REV, 1 - DDIR[3]);
-	analogWrite(BL_PWM, MOTOR_PWM[3]);
+	analogWrite(BL_FWD, MOTOR_PWM[[3]] * DDIR[[3]]);
+	analogWrite(BL_REV, MOTOR_PWM[[3]] * (1 - DDIR[[3]]));
 }
 
 inline void stop()	{
@@ -66,32 +65,34 @@ inline void stop()	{
 		MOTOR_PWM[i] = 0;
 	}
 	// needs to work even if drive_enable is disabled
-	analogWrite(FR_PWM, MOTOR_PWM[0]);
-	analogWrite(FL_PWM, MOTOR_PWM[1]);
-	analogWrite(BR_PWM, MOTOR_PWM[2]);
-	analogWrite(BL_PWM, MOTOR_PWM[3]);
+	analogWrite(FR_FWD, 0); 
+	analogWrite(FR_REV, 0);
+	analogWrite(FL_FWD, 0);
+	analogWrite(FL_REV, 0);
+	analogWrite(BR_FWD, 0);
+	analogWrite(BR_REV, 0);
+	analogWrite(BL_FWD, 0);
+	analogWrite(BL_REV, 0);
 }
 
 void setup() {
 	// set pins to safe state, initialize as req'd (set as input/output, etc.)
-	pinMode(FR_FWD, OUTPUT);	digitalWrite(FR_FWD, 0);
-	pinMode(FR_REV, OUTPUT);	digitalWrite(FR_REV, 0);
-	pinMode(FR_PWM, OUTPUT);	analogWrite(FR_PWM, 0);
+	pinMode(FR_FWD, OUTPUT);	analogWrite(FR_FWD, 0);
+	pinMode(FR_REV, OUTPUT);	analogWrite(FR_REV, 0);
 	
-	pinMode(FL_FWD, OUTPUT);	digitalWrite(FL_FWD, 0);
-	pinMode(FL_REV, OUTPUT);	digitalWrite(FL_REV, 0);
-	pinMode(FL_PWM, OUTPUT);	analogWrite(FL_PWM, 0);
+	pinMode(FL_FWD, OUTPUT);	analogWrite(FL_FWD, 0);
+	pinMode(FL_REV, OUTPUT);	analogWrite(FL_REV, 0);
 	
-	pinMode(BR_FWD, OUTPUT);	digitalWrite(BR_FWD, 0);
-	pinMode(BR_REV, OUTPUT);	digitalWrite(BR_REV, 0);
-	pinMode(BR_PWM, OUTPUT);	analogWrite(BR_PWM, 0);
+	pinMode(BR_FWD, OUTPUT);	analogWrite(BR_FWD, 0);
+	pinMode(BR_REV, OUTPUT);	analogWrite(BR_REV, 0);
 	
-	pinMode(BL_FWD, OUTPUT);	digitalWrite(BL_FWD, 0);
-	pinMode(BL_REV, OUTPUT);	digitalWrite(BL_REV, 0);
-	pinMode(BL_PWM, OUTPUT);	analogWrite(BL_PWM, 0);
+	pinMode(BL_FWD, OUTPUT);	analogWrite(BL_FWD, 0);
+	pinMode(BL_REV, OUTPUT);	analogWrite(BL_REV, 0);
 
-	stop();		// pull pwm pins low just in case lol
+	pinMode(LED_PWM, OUTPUT);	analogWrite(LED_PWM, 0);
+
 	initEncoders();
+	initUSS();
 	
 	// configure serial port
 	Serial.begin(57600); 	// ensure this matches baud rate on pi
@@ -120,6 +121,12 @@ void loop() {
 		ws_rad_s.bl_rad_s = 0.0;
 		drive();
 	}
+
+//////////////////////////////// HANDLE INC DATA /////////////////////////////
+// ************************************************************************ //
+// NEED TO REWRITE TO HANDLE INCOMING LIGHTS COMMANDS AS WELL - going to 
+// implement soon (roughing code out elsewhere)
+// ************************************************************************ //
 
 
 	// NOTE: arduino serial buffer is 64 byte
@@ -173,6 +180,7 @@ void loop() {
 	} // end of message received conditional 
 
 
+//////////////////////////// WHEELSPEED CONTROLLERS ///////////////////////////
 	{	// scope definition for PIDs
 	static constexpr double p_wheel { 30.0 };
 	static constexpr double i_wheel { 0.0075 };
@@ -220,6 +228,7 @@ void loop() {
 		drive();
 	}
 
+////////////////////////////// PROCESSING COMMANDS ////////////////////////////
 	// if command to wheels received, process now
 	if (CMD_FLAG & WHEELCMD_RECEIVED)	{
 	
@@ -256,7 +265,7 @@ void loop() {
 	}
 	} // scope definition for PIDs
 
-	// read encoder data
+////////////////////////////// READ ENCODER DATA //////////////////////////////
 	// NOTE: ensure encoder timer is larger than timer on wheeltravel
 	// publisher in due_hw_interface (might miss messages otherwise)
 	static constexpr unsigned long ENCODER_TIMER { 10000 }; 	// 100hz freq
@@ -281,61 +290,37 @@ void loop() {
 		}
 	}
 
+//////////////////////////////// LIGHTS HANDLING //////////////////////////// 
+	if (CMD_FLAG & LIGHTCMD_RECEIVED)	{
+		// grab brightness value from light cmd - remap 100% scale to PWM
+		if (lightCMD.on)	{
+			analogWrite(LED_PWM, lightCMD.brightness * 255 / 100);
+		}	else analogWrite(LED_PWM, 0);
+	}
+
+//////////////////////////// ULTRASONIC SENSOR HANDLING /////////////////////// 
+	// dist returns from USS. init 100 to prev false stall b4 data recieved.
+	static double d_front_cm = 100.0;
+	static double d_right_cm = 100.0;
+	static double d_left_cm = 100.0;
+	static double d_back_cm = 100.0;
+
+	if (CMD_FLAG & F_USS_REC)	{ d_front_cm = getFrontUSScm();	}
+	if (CMD_FLAG & R_USS_REC)	{ d_right_cm = getRightUSScm(); }
+	if (CMD_FLAG & L_USS_REC)	{ d_left_cm = getLeftUSScm(); }
+	if (CMD_FLAG & B_USS_REC)	{ d_back_cm = getBackUSScm(); }
+
+	// not doing anything with values for now (want to make sure inc as
+	// expected first), but should use to disable or slow certain velocity
+	// inputs when obstacles are in the way - might be best to pass back to
+	// topside though since this code only knows wheelspeeds.
+	// 
+	// TBH, USS should maybe interface with pi GPIO instead of due...
+	// but can prob get away with handling on due and just passing "slow" or
+	// "stop" warnings back to topside so pi only has to process concerns
+
+
 } // </loop>
 #endif
 
 
-// TESTING MOTOR CONTROLS
-#ifdef MOTOR_TESTING
-void loop()	{
-	// testing forward controls
-	stop();
-	delay(10000);	// looking for dead zones - delay for time to set up tio
-	for (int i = 0; i < 4; ++i)	{
-		DDIR[i] = 1;
-//		for (int k = 0; k < 256; k += 16)	{
-		for (int k = 64; k < 200; k += 8)	{
-			MOTOR_PWM[i] = k;
-			drive();
-//			delay(500);
-			Serial.print("MOTOR: ");
-			Serial.print(i);
-			Serial.print("\tPWM: ");
-			Serial.println(k);
-			delay(1500);
-		}
-		stop();
-//		for (int k = 255; k > 0; k -= 16)	{
-//			MOTOR_PWM[i] = k;
-//			drive();
-//			delay(500);
-//		}
-	}
-	
-	delay(1500);
-	stop();
-
-	// testing reverse controls	
-	for (int i = 0; i < 4; ++i)	{
-		DDIR[i] = 0;
-//		for (int k = 0; k < 256; k += 16)	{
-		for (int k = 64; k < 200; k += 8)	{
-			MOTOR_PWM[i] = k;
-			drive();
-//			delay(500);
-			Serial.print("MOTOR: ");
-			Serial.print(i);
-			Serial.print("\tPWM: ");
-			Serial.println(k);
-			delay(1500);
-		}
-		stop();
-//		for (int k = 255; k > 0; k -= 16)	{
-//			MOTOR_PWM[i] = k;
-//			drive();
-//			delay(500);
-//		}
-	}
-	delay(1500);
-}
-#endif
