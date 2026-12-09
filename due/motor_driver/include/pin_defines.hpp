@@ -23,10 +23,11 @@ constexpr int FL_REV = 2;	// FL_PWM1
 constexpr int BR_FWD = 6;	// BR_PWM1
 constexpr int BR_REV = 7;	// BR_PWM2
 
-constexpr int BL_FWD = 9;	// BL_PWM2
-constexpr int BL_REV = 8;	// BL_PWM1
+// REASSIGNED THE FOLLOWING PINS TO MAKE UP FOR SHIFTED CONNECTOR ON BRD REV00
+constexpr int BL_FWD = 10;	// BL_PWM2			SHOULD BE 9 
+constexpr int BL_REV = 9;	// BL_PWM1			SHOULD BE 8
 
-constexpr int LED_PWM = 10;	// LED_DRIVE_PWM
+constexpr int LED_PWM = 11;	// LED_DRIVE_PWM	SHOULD BE 10
 //////////////////////////// END OF PWM DEFINES ///////////////////////////////
 
 ////////////////////////////// SENSOR SIGNALS /////////////////////////////////
