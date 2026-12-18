@@ -12,20 +12,32 @@ Some operational demonstrations are provided as follows:
 <br>
 
 
-UPDATE DECEMBER 2026: At the moment, I am reviewing and finalizing the helper PCB design for this project, which replaces the breadboard circuit, relay module, and motor drivers, as well as connection routing including enabling proper onboard harnessing. Once I am satisfied that the board design has a high probability of success, I am going to order bare boards from JLCPCB and components + other hardware from DigiKey so I can implement the base platform improvements discussed below - while waiting for parts, I'll look to update the mechanical and software design to accommodate the new changes.
+**UPDATES DECEMBER 2026:** 
+The helper PCB design for this project, which replaces the breadboard circuit, relay module, and motor drivers, as well as connection routing including enabling proper onboard harnessing, has been put on order from JLCPCB (components already received, waiting on bare boards). Software has been updated to work with new board connections, and skeleton code for enabling lights and ultrasonic sensors has been written (still need to finish input handling for lights and review new ROS messaging).
 <p float="right">
   <img src="library/PCB/brd_schematic.svg" width="100%"/>
 </p>
 <p float="right">
-  <img src="library/PCB/brd.png" width="100%"/>
+  <img src="library/PCB/brd.png" width="98.5%"/>
 </p>
 <p float="right">
   <img src="library/PCB/brd_render_top.png" width="49%"/>
   <img src="library/PCB/brd_render_bot.png" width="49%"/>
 </p>
 <br>
-
-
+Mechanical design has been updated to use new COTS components and new PCB design, including increased space for extended battery bank. Top chassis design was completed (pending review) complete with mounting for LED COBs, camera, and LiDAR.
+<p float="right">
+  <img src="mech/screenshots/full_iso1.png" width="48.2%"/>
+  <img src="mech/screenshots/full_iso2.png" width="50%"/>
+</p>
+<p float="right">
+  <img src="mech/screenshots/full_front1.png" width="49.8%"/>
+  <img src="mech/screenshots/full_side1.png" width="48.5%"/>
+</p>
+<p float="right">
+  <img src="mech/screenshots/full_toptrans.png" width="98.8%"/>
+</p>
+<br>
 
 ## Table of contents
 [Prototype build](#prototype-build)<br>
