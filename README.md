@@ -37,6 +37,8 @@ Mechanical design has been updated to use new COTS components and new PCB design
 <p float="right">
   <img src="mech/screenshots/full_toptrans.png" width="98.8%"/>
 </p>
+
+Next stages for the project will be assembling the PCB when received, printing new chassis parts, and building the new assembly. Following this, the new design will need testing, and controllers will need re-tuning.
 <br>
 
 ## Table of contents
